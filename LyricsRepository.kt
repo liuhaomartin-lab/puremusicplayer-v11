@@ -175,7 +175,7 @@ class LyricsRepository(private val context: Context) {
 
         if (rawArtist.isNotBlank()) {
             // 若 title 中仍然包含 "歌手 - 歌名"，去掉前缀歌手避免重复搜索
-            val dashSplit = rawTitle.split(Regex("\s+[-–—]\s+"), limit = 2)
+            val dashSplit = rawTitle.split(Regex("\\s+[-–—]\\s+"), limit = 2)
             val cleanTitle = if (dashSplit.size == 2 && normalize(dashSplit[0]) == normalize(rawArtist)) {
                 dashSplit[1].trim()
             } else {
@@ -185,8 +185,8 @@ class LyricsRepository(private val context: Context) {
         }
 
         // 尝试从文件名 "01. 歌手 - 歌名" 或 "歌手 - 歌名" 拆解
-        val withoutTrackNum = rawTitle.replace(Regex("^\d{1,3}[.\s_-]+"), "").trim()
-        val parts = withoutTrackNum.split(Regex("\s+[-–—]\s+"), limit = 2)
+        val withoutTrackNum = rawTitle.replace(Regex("^\\d{1,3}[.\\s_-]+"), "").trim()
+        val parts = withoutTrackNum.split(Regex("\\s+[-–—]\\s+"), limit = 2)
         return if (parts.size == 2) {
             parts[0].trim() to parts[1].trim()
         } else {
